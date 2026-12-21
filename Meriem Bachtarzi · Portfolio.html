@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meriam Bachtarzi</title>
+<meta name="claude:search" content="Personal web portfolio with a soft peach-to-lavender gradient and glowing circles. Sticky menu, intro with portrait, flipping study circles, skill pills, expandable project rows and a contact footer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#26383c;--ink2:#44595e;--serif:'Oswald','Arial Narrow',sans-serif;--sans:'Nunito',system-ui,sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(90px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#f9e8bd}
+body{margin:0;color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(133deg,#f9e8bd 0%,#fad1be 43%,#ebdce6 72%,#c7cdef 97%)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;left:0;top:0;background:radial-gradient(circle,#fff8ea99,transparent 65%);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}
+
+nav{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:calc(16px + env(safe-area-inset-top,0px)) 80px 16px;border-bottom:2px solid var(--ink);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:#fbe9c3b3}
+nav .r{display:flex;justify-content:flex-end;align-items:center;gap:32px}
+nav a.l{font:400 22px/1 var(--serif);padding:8px 0;border-bottom:2px solid transparent}
+nav a.l:hover,nav a.l.on{border-color:var(--ink)}
+nav .nm{font:500 24px/1 var(--serif);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.btn{border:1.5px solid var(--ink);border-radius:30px;padding:9px 20px;font:400 20px/1 var(--serif);white-space:nowrap}
+.btn:hover,.sb:hover{background:var(--ink);color:#fbe9c3}
+
+#hero{display:flex;flex-direction:column;gap:40px;padding:30px 48px 8px}
+.r1{display:flex;align-items:center;gap:36px}
+.portrait{width:clamp(180px,34vh,310px);aspect-ratio:1;flex:none;border-radius:50%;overflow:hidden;background:#f8e5bcb0;box-shadow:0 0 70px 14px #fff8eacc,0 28px 50px -22px #26383c66}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:1% 20%}
+.focus{display:flex;flex-wrap:wrap;gap:12px 44px;list-style:none;margin:0;padding:0}
+.focus li{position:relative;padding:6px 0}
+.focus b{font:400 clamp(26px,5vh,42px)/1.2 var(--serif)}
+.focus span{position:absolute;left:0;top:100%;width:230px;font-size:15px;line-height:1.4;color:var(--ink2);opacity:0;pointer-events:none;transition:opacity .3s}
+.focus li:hover span,.focus li:focus span{opacity:1}
+.passion h2{font:400 clamp(24px,4vh,34px)/1.25 var(--serif);margin:0 0 8px}
+.frame{border:1.5px solid var(--ink);border-radius:18px;padding:18px 30px;animation:glow 5s ease-in-out infinite}
+.frame p{margin:0;font-size:16px;line-height:1.6}
+@keyframes glow{0%,100%{box-shadow:0 0 44px 8px #fff3d6cc}50%{box-shadow:0 0 70px 16px #fffaf0}}
+.cta{display:flex;justify-content:center;flex-wrap:wrap;gap:20px 56px;padding:28px 24px 40px}
+.sb{border:1.5px solid var(--ink);border-radius:40px;padding:12px 46px;font:400 24px/1.2 var(--serif);text-align:center}
+
+.sec{padding:40px 80px 56px}
+#studies{border-top:2px solid var(--ink)}
+h2.t{display:flex;align-items:center;gap:16px;font:400 clamp(34px,4.4vw,48px)/1.2 var(--serif);margin:0 0 34px}
+.badges{display:flex;justify-content:space-around;flex-wrap:wrap;gap:30px}
+.bw{width:min(300px,100%);aspect-ratio:1;perspective:1000px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px;border:4px solid #000;border-radius:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{font:400 18px/1.35 var(--serif)}
+.front b{font-weight:500;font-size:22px}
+.front::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffffb3 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.back{transform:rotateY(180deg);background:#fbdde5;color:#000;font-size:13px;line-height:1.4}
+.back p{margin:0}
+.back ul{margin:0;padding-left:16px;text-align:left}
+@media(hover:hover){.bw:hover .inner,.bw:focus-visible .inner{transform:rotateY(180deg)}}
+.bw.flip .inner{transform:rotateY(180deg)}
+
+.sub{font:400 26px/1.2 var(--serif);margin:0 0 16px}
+.cloud{display:flex;flex-wrap:wrap;gap:14px 16px}
+.cloud+.sub{margin-top:36px}
+.pill{padding:10px 24px;border:1px solid #26383c55;border-radius:44px;background:#fffaf4a8;font-weight:600}
+
+.proj{display:flex;gap:30px;align-items:center;margin-bottom:26px}
+.proj:nth-of-type(even){flex-direction:row-reverse}
+.proj>img{width:min(560px,48%);aspect-ratio:16/9;object-fit:cover;flex:none;background:#f1dfe8b0}
+.proj:nth-of-type(1)>img{aspect-ratio:auto;height:auto;max-height:420px;object-fit:contain;background:none}
+.proj:nth-of-type(3)>img{object-position:center 30%}
+.desc{flex:1;min-width:0;position:relative;border:1px solid #26383c45;border-radius:56px;background:#fffaf566;padding:26px 56px 26px 38px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.desc h3{font:400 26px/1.3 var(--serif);margin:0 0 6px}
+.desc p{margin:0;font-size:15px;line-height:1.55;color:var(--ink2)}
+.desc::after{content:"+";position:absolute;right:26px;bottom:14px;font:300 30px/1 var(--sans)}
+.desc[aria-expanded=true]::after{content:"−"}
+.more{display:none;padding-top:10px}
+.desc[aria-expanded=true] .more{display:block}
+
+footer{border-top:3px solid var(--ink);padding:48px 80px 64px;display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;align-items:center}
+footer h2{margin:0;font:400 clamp(48px,7vw,84px)/1 var(--serif)}
+.lk{display:inline-flex;align-items:center;gap:14px;font:400 clamp(26px,3vw,34px)/1.2 var(--serif);width:max-content;padding:6px 0}
+
+@media(hover:none){
+#glow{display:none}
+.focus span{position:static;display:block;width:auto;opacity:1}
+}
+@media(max-width:960px){
+html{scroll-padding-top:calc(108px + env(safe-area-inset-top,0px))}
+nav{display:flex;flex-direction:column;gap:6px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px}
+nav .nm{order:-1;font-size:19px}
+nav>div{display:contents}
+nav{flex-direction:row;flex-wrap:wrap;justify-content:space-between}
+nav .nm{width:100%;text-align:center}
+nav a.l,.btn{font-size:16px}
+.btn{padding:8px 14px}
+#hero,.sec{padding-left:20px;padding-right:20px}
+.r1{flex-direction:column;gap:24px}
+.portrait{width:min(240px,68vw)}
+.focus{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center;width:100%}
+.focus b{font-size:24px}
+.frame{padding:18px}
+.cta{flex-direction:column;gap:14px}
+.proj,.proj:nth-of-type(even){flex-direction:column;align-items:stretch;gap:12px;margin-bottom:36px}
+.proj>img{width:100%}
+.desc{border-radius:24px;padding:20px 20px 48px}
+.desc h3{font-size:22px}
+footer{grid-template-columns:1fr;padding:36px 20px 48px}
+}
+@media(max-width:360px){.back{font-size:11.5px}.face{padding:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Movement and effects */
+nav a.l{position:relative;border:0}
+nav a.l::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a.l:hover::after,nav a.l.on::after{transform:scaleX(1)}
+.btn,.sb{transition:background .25s,color .25s}
+.portrait{transition:transform .5s,box-shadow .5s}
+.portrait:hover{transform:rotate(-1.5deg) scale(1.02);box-shadow:0 0 76px 16px #fff8eab0,0 32px 56px -22px #26383c80}
+.focus span{transform:translateY(-6px);transition:opacity .3s,transform .3s}
+.focus li:hover span,.focus li:focus span{transform:none}
+@keyframes glow{0%,100%{box-shadow:0 0 44px 8px #fff3d6cc,0 20px 46px -24px #e8508a66}50%{box-shadow:0 0 80px 18px #fffaf0,0 20px 46px -20px #7b6cf680}}
+.bw{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.bw:hover,.bw:focus-visible{transform:scale(1.05)}
+.bw:nth-child(2) .front::before{animation-delay:1.5s}
+.bw:nth-child(3) .front::before{animation-delay:3s}
+.pill{transition:transform .3s,background .25s}
+.pill:hover,.pill:active{background:#fff;transform:translateY(-4px)}
+.proj>img{transition:transform .5s}
+.proj>img:hover{transform:scale(1.02)}
+.desc{transition:border-radius .6s,background .3s}
+.desc:hover{background:#fffaf4b8}
+.desc::after,.desc[aria-expanded=true]::after{content:"+";transition:transform .3s}
+.desc[aria-expanded=true]::after{transform:rotate(45deg)}
+.more{display:grid;grid-template-rows:0fr;padding:0;visibility:hidden;transition:grid-template-rows .4s,visibility .4s}
+.more>p{overflow:hidden;min-height:0}
+.desc[aria-expanded=true] .more{display:grid;grid-template-rows:1fr;visibility:visible}
+.desc[aria-expanded=true] .more>p{padding-top:10px}
+.lk{transition:transform .25s}
+.lk:hover,.lk:active{transform:translateX(6px)}
+.rv{opacity:0;transform:translateX(-40px);transition:opacity .7s,transform .7s}
+.rv:nth-of-type(even){transform:translateX(40px)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* Focus words: big sentence to the right, highlighted word */
+.r1{width:100%}
+.focus{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:8px;min-height:260px}
+.focus li{position:static;padding:0;cursor:pointer;outline:none}
+.focus b{display:inline-block;padding:4px 18px;border-radius:40px;transition:background .3s,box-shadow .3s,transform .3s}
+.focus li:nth-child(1){--hl:#f9e8bd}
+.focus li:nth-child(2){--hl:#fad1be}
+.focus li:nth-child(3){--hl:#ebdce6}
+.focus li:nth-child(4){--hl:#c7cdef}
+.focus li:hover b,.focus li:focus b{background:var(--hl);box-shadow:0 0 0 1.5px var(--ink),0 10px 26px -10px #26383c80;transform:translateX(6px)}
+.focus span{position:absolute;left:290px;right:0;top:50%;width:auto;display:block;font:500 clamp(28px,3.4vw,48px)/1.25 var(--serif);color:var(--ink);text-shadow:0 0 24px #fff8ea;opacity:0;transform:translate(24px,-50%);pointer-events:none;transition:opacity .35s,transform .35s}
+.focus li:hover span,.focus li:focus span{opacity:1;transform:translate(0,-50%)}
+.focus:hover li:not(:hover) span{opacity:0}
+@media(max-width:960px){
+.focus{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0;padding-bottom:84px}
+.focus b{padding:4px 12px}
+.focus li:hover b,.focus li:focus b{transform:none}
+.focus span{left:0;top:auto;bottom:0;height:72px;display:flex;align-items:center;justify-content:center;font-size:22px;transform:translateY(8px)}
+.focus li:hover span,.focus li:focus span{transform:none}
+}
+/* Words back in one line */
+@media(min-width:961px){
+.focus{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:6px;min-height:200px;padding-bottom:100px}
+.focus b{font-size:clamp(20px,1.7vw,30px);padding:4px 12px;white-space:nowrap}
+.focus li:hover b,.focus li:focus b{transform:translateY(-4px)}
+.focus span{left:0;right:0;top:auto;bottom:0;height:90px;display:flex;align-items:center;font-size:30px;transform:translateX(-24px)}
+.focus li:hover span,.focus li:focus span{transform:none}
+}
+@media(min-width:1200px){
+.focus{padding:0 30% 0 0}
+.focus span{left:71%;top:0;bottom:0;height:auto;font-size:clamp(24px,2.2vw,38px)}
+}
+/* Bigger words, smaller sentences */
+@media(min-width:961px){
+.focus b{font-size:clamp(30px,2.6vw,40px)}
+.focus{flex-wrap:wrap;align-content:center}
+.focus span{font-size:22px}
+}
+@media(min-width:1280px){
+.focus{flex-wrap:nowrap;padding-right:24%}
+.focus b{font-size:clamp(28px,2.1vw,40px)}
+.focus span{left:77%;font-size:clamp(19px,1.5vw,24px)}
+}
+@media(max-width:960px){
+.focus b{font-size:clamp(23px,7.2vw,30px)}
+.focus span{font-size:18px}
+}
+
+/* First screen alone until a button or menu link is used */
+body.locked>section,body.locked>footer{display:none}
+body>section,body>footer{animation:fade .7s}
+@keyframes fade{from{opacity:0}}
+@media(min-width:961px){
+#hero{gap:clamp(14px,3vh,40px);padding-top:clamp(14px,3vh,30px)}
+.portrait{width:clamp(170px,30vh,310px)}
+.focus{min-height:0;padding-top:12px}
+.frame{padding:clamp(10px,2vh,18px) 30px}
+.frame p{font-size:clamp(14px,2vh,16px);line-height:1.5}
+.cta{padding:clamp(14px,3vh,28px) 24px}
+.sb{padding:clamp(8px,1.4vh,12px) 46px}
+}
+/* Underlined words */
+.focus li b{position:relative}
+.focus li:hover b,.focus li:focus b{background:none;box-shadow:none;transform:none}
+.focus b::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.focus li:hover b::after,.focus li:focus b::after{transform:scaleX(1)}
+/* Shining sentences with an arrow */
+.focus span{background:linear-gradient(100deg,#26383c 35%,#b0679a 45%,#f0a27e 50%,#7b6cc4 55%,#26383c 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;animation:textshine 3s linear infinite}
+.focus span::before{content:"→";margin-right:.4em}
+@keyframes textshine{from{background-position:100% 0}to{background-position:-66% 0}}
+/* Passion paragraph */
+#hero>div:last-child{width:100%}
+.passion h2{display:inline-block;position:relative;padding-right:34px}
+.passion h2::after{content:"✦";position:absolute;right:0;top:0;font-size:.7em;color:#b0679a}
+.frame{position:relative;border:2px solid transparent;background:linear-gradient(#fff8eacc,#fff8eacc) padding-box,linear-gradient(120deg,#e9b95f,#ef9273,#b0679a,#7b6cc4) border-box;transition:transform .4s,background-color .4s}
+.frame::before,.frame::after{position:absolute;font:500 70px/1 var(--serif);color:#b0679a;transition:transform .4s}
+.frame::before{content:"“";left:6px;top:0}
+.frame::after{content:"”";right:8px;bottom:-30px}
+.frame:hover{transform:translateY(-5px) scale(1.01)}
+.frame:hover::before{transform:translate(-5px,-6px) rotate(-8deg)}
+.frame:hover::after{transform:translate(5px,6px) rotate(-8deg)}
+.frame p{padding:0 18px}
+.frame p b{background:linear-gradient(#fad1be,#fad1be) 0 92%/0 35% no-repeat;transition:background-size .6s}
+.frame:hover p b{background-size:100% 35%}
+/* Sentences right next to the words */
+@media(min-width:1280px){
+#hero{padding-left:32px;padding-right:32px}
+.focus{flex:0 0 auto;padding-right:0}
+.focus span{left:calc(100% + 14px);right:auto;width:clamp(185px,17vw,340px)}
+}
+@media(min-width:961px) and (max-width:1279px){
+.focus{padding-bottom:46px}
+.focus span{height:44px}
+}
+@media(max-width:960px){.focus{padding-bottom:60px}.focus span{height:54px}}
+/* Intro: original look, brighter; decoration appears on hover */
+.frame{border:1.5px solid var(--ink);background:#fffaf0e6}
+.frame p{padding:0}
+.frame::before,.frame::after,.passion h2::after{opacity:0;transition:opacity .4s,transform .4s}
+.frame:hover{border-color:transparent;background:linear-gradient(#fffdf8,#fffdf8) padding-box,linear-gradient(120deg,#e9b95f,#ef9273,#b0679a,#7b6cc4) border-box}
+.frame:hover::before,.frame:hover::after,#hero>div:last-child:hover h2::after{opacity:1}
+/* Intro: page-coloured, always shining, no quotes */
+.passion h2{margin-bottom:22px}
+.frame,.frame:hover{background:transparent;animation:none;overflow:hidden}
+.frame:hover{border-color:#b0679a;box-shadow:0 18px 34px -18px #26383c70}
+.frame::before{display:none}
+.frame::after,.frame:hover::after{content:"";position:absolute;inset:0;opacity:1;background:linear-gradient(115deg,transparent 35%,#ffffffa6 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+/* Buttons shine like the sentences on hover */
+.btn:hover,.sb:hover,.btn:focus-visible,.sb:focus-visible{background:linear-gradient(100deg,#26383c 35%,#b0679a 45%,#f0a27e 50%,#7b6cc4 55%,#26383c 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:#26383c;-webkit-text-fill-color:transparent;animation:textshine 1.8s linear infinite}
+/* Intro: no border on hover, glowing shadow, no permanent shine */
+.frame::after,.frame:hover::after{display:none}
+.frame{transition:transform .4s,box-shadow .4s,border-color .4s}
+.frame:hover{border-color:transparent;box-shadow:0 0 34px 10px #fffaf0,0 0 70px 20px #fff1cfcc,0 30px 50px -18px #26383c80}
+/* Buttons: shining background like the sentences */
+.btn:hover,.sb:hover,.btn:focus-visible,.sb:focus-visible{background:linear-gradient(100deg,#26383c 35%,#96507f 45%,#b8674c 50%,#6a5cb0 55%,#26383c 65%) 0 0/250% 100%;-webkit-background-clip:border-box;background-clip:border-box;color:#fff8ea;-webkit-text-fill-color:#fff8ea;animation:textshine 1.8s linear infinite}
+/* Intro: soft glow at rest, black border on hover */
+.frame{border-color:transparent;box-shadow:0 0 24px 6px #fffaf0cc,0 0 50px 14px #fff1cf80,0 24px 44px -20px #26383c55}
+.frame:hover{border-color:var(--ink)}
+/* Buttons: light shining background */
+.btn:hover,.sb:hover,.btn:focus-visible,.sb:focus-visible{background:linear-gradient(100deg,#fff1cf 35%,#f6bfdc 45%,#fac3a8 50%,#c3bbf5 55%,#fff1cf 65%) 0 0/250% 100%;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+/* Contact */
+footer{position:relative;isolation:isolate}
+footer::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#fff1cf 30%,#f6bfdc 43%,#fac3a8 50%,#c3bbf5 57%,#fff1cf 70%) 0 0/250% 100%;animation:textshine 6s linear infinite;transition:opacity .7s}
+footer h2{justify-self:start;cursor:pointer;transition:letter-spacing .5s,transform .5s}
+footer h2:hover{letter-spacing:.14em;transform:translateY(-4px)}
+footer:has(h2:hover)::before{opacity:0}
+.lk{position:relative}
+.lk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.lk:hover::after,.lk:focus-visible::after{transform:scaleX(1)}
+.lk .ic{transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.lk.li:hover{transform:translateY(-5px);text-shadow:0 0 18px #fff,0 0 30px #fff}
+.lk.li:hover .ic{transform:rotate(360deg) scale(1.25)}
+.lk.cv:hover .ic{animation:bounce .7s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(8px)}}
+.lk.mail{font-size:clamp(19px,2.4vw,30px);width:auto;max-width:100%;justify-self:start;overflow-wrap:anywhere}
+.lk.mail:hover .ic{transform:rotate(-14deg) scale(1.25)}
+/* Section titles move like the Contact title */
+h2.t,.sub{width:max-content;max-width:100%}
+h2.t,.sub,.passion h2{cursor:pointer;transition:letter-spacing .5s,transform .5s}
+h2.t:hover,.sub:hover,.passion h2:hover{letter-spacing:.11em;transform:translateY(-4px)}
+/* Profile photo: bigger, spinning colour frame, floating */
+@property --spin{syntax:'<angle>';inherits:false;initial-value:0deg}
+.portrait{padding:9px;background:conic-gradient(from var(--spin),#f9e8bd,#f6a5c8,#f7a88a,#9d90e8,#f9e8bd);animation:spin 6s linear infinite,float 5s ease-in-out infinite;transition:scale .5s,rotate .5s,box-shadow .5s}
+.portrait img{border-radius:50%;border:5px solid #fff8ea}
+.portrait:hover{transform:none;scale:1.06;rotate:-3deg;box-shadow:0 0 40px 14px #fffaf0,0 0 80px 24px #f6bfdc99}
+@keyframes spin{to{--spin:360deg}}
+@keyframes float{50%{translate:0 -10px}}
+@media(min-width:961px){.portrait{width:clamp(220px,min(44vh,26vw),390px)}}
+@media(min-width:1280px){.focus span{width:clamp(170px,15vw,340px)}}
+@media(max-width:960px){.portrait{width:min(280px,76vw)}}
+/* Photo: no frame, shining glow behind */
+.portrait,.portrait:hover{padding:0;background:#f8e5bcb0;rotate:none;animation:halo 3.5s ease-in-out infinite}
+.portrait img{border:0}
+.portrait:hover{scale:1.03;animation-duration:1.8s}
+@keyframes halo{0%,100%{box-shadow:0 0 40px 10px #fffaf0cc,0 0 80px 26px #fff1cf80}50%{box-shadow:0 0 65px 22px #fffdf6,0 0 120px 50px #f6bfdc99}}
+
+/* Never crop the sentences: beside the words if they fit, otherwise below */
+.focus span{padding-bottom:.1em}
+@media(min-width:961px){
+.focus.side{flex-wrap:nowrap;padding-bottom:0}
+.focus.side span{left:var(--x);right:auto;width:var(--w);top:0;bottom:0;height:auto;display:flex;align-items:center;font-size:22px}
+.focus.below{padding-bottom:70px}
+.focus.below span{left:0;right:0;width:auto;top:auto;bottom:0;height:56px;font-size:22px}
+}
+@media(max-width:960px){.focus{padding-bottom:72px}.focus span{height:64px}}
+/* Centred intro title */
+.passion{text-align:center}
+/* Contact layout: title left, LinkedIn and email centred, CV far right */
+footer{grid-template-columns:1fr auto 1fr;gap:14px 30px}
+footer h2{grid-area:1/1/3/2}
+.lk.li{grid-area:1/2;justify-self:center}
+.lk.mail{grid-area:2/2;justify-self:center}
+.lk.cv{grid-area:1/3/3/4;justify-self:end}
+@media(max-width:960px){
+footer{grid-template-columns:1fr}
+footer h2,.lk.li,.lk.mail,.lk.cv{grid-area:auto;justify-self:center}
+}
+/* Floating bubbles behind the first section */
+body::after{z-index:-2}
+#home{position:relative}
+.deco{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.deco i{position:absolute;width:var(--s);height:var(--s);left:var(--l);top:var(--t);border-radius:50%;background:radial-gradient(circle at 30% 30%,#fffdf8,var(--c) 70%);opacity:.75;animation:drift var(--d) ease-in-out infinite alternate}
+@keyframes drift{to{translate:40px -55px;scale:1.15}}
+
+/* Sunset scene */
+.deco .cloud2{position:absolute;left:-35%;width:34%;height:26px;border-radius:50%;background:#fff6ea;filter:blur(12px);opacity:.85;animation:sail 40s linear infinite}
+.deco .sea{position:absolute;left:0;right:0;bottom:0;height:24%;background:repeating-linear-gradient(#0000 0 13px,#ffffff80 13px 15px);-webkit-mask:linear-gradient(90deg,#0000,#000 50%,#0000);mask:linear-gradient(90deg,#0000,#000 50%,#0000);animation:ripple 4s ease-in-out infinite alternate}
+@keyframes sunset{to{translate:0 45px}}
+@keyframes sail{to{left:105%}}
+@keyframes ripple{to{translate:40px 6px;opacity:.45}}
+/* Section titles: no icons, soft full-width underline highlight */
+h2.t .ic{display:none}
+h2.t{width:auto;max-width:none;margin-left:-80px;margin-right:-80px;padding:0 80px;background:linear-gradient(90deg,#fff1cfcc,#f6bfdcb3,#fac3a8b3,#c3bbf5b3) 0 92%/100% 14px no-repeat}
+@media(max-width:960px){h2.t{margin-left:-20px;margin-right:-20px;padding:0 20px}}
+#tools h2.t{background:none}
+.deco .sea{display:none}
+.bw.sm{width:min(260px,100%);align-self:center}
+.sm .face{padding:26px}
+.sm .front{font-size:15px}
+.sm .front b{font-size:18px;line-height:1.25;margin-bottom:4px}
+.sm .back{font-size:11.5px;line-height:1.35}
+@media(max-width:360px){.sm .face{padding:18px}.sm .back{font-size:10.5px}}
+/* Contact: LinkedIn and email side by side */
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:24px 48px}
+footer h2{margin-right:auto}
+.lk.mail{margin-right:auto}
+@media(max-width:960px){footer{flex-direction:column}footer h2,.lk.mail{margin:0;align-self:center}}
+/* Sunset sun */
+.deco .sun{position:absolute;right:2%;top:5%;width:min(200px,38vw);aspect-ratio:1;border-radius:50%;background:linear-gradient(#ffe08a,#ffad7a 55%,#ee8aa6);opacity:.8;-webkit-mask:linear-gradient(#000 52%,#0000 52% 55%,#000 55% 64%,#0000 64% 69%,#000 69% 77%,#0000 77% 84%,#000 84% 89%,#0000 89%);mask:linear-gradient(#000 52%,#0000 52% 55%,#000 55% 64%,#0000 64% 69%,#000 69% 77%,#0000 77% 84%,#000 84% 89%,#0000 89%);animation:sunset 9s ease-in-out infinite alternate}
+/* Faint icons behind the studies */
+#studies{position:relative;isolation:isolate}
+.icons{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.icons .ic{position:absolute;opacity:.2;animation:drift 7s ease-in-out infinite alternate}
+/* Main photo flips to show the second one */
+.portrait{overflow:visible;perspective:1000px}
+.flipper{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.flipper img{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flipper .second{transform:rotateY(180deg);object-position:center}
+.portrait:hover .flipper:has(.second:not([src=""])),.portrait:focus .flipper:has(.second:not([src=""])){transform:rotateY(180deg)}
+/* Clickable project titles */
+.plink{background:linear-gradient(100deg,#fff1cf,#f6bfdc,#fac3a8,#c3bbf5) 0 100%/100% 5px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .35s}
+.plink::after{content:"↗";display:inline-block;width:1.3em;height:1.3em;margin-left:.4em;border:1.5px solid var(--ink);border-radius:50%;font:700 .7em/1.2em var(--sans);text-align:center;vertical-align:middle;animation:nudge 1.6s ease-in-out infinite;transition:background .25s,color .25s,rotate .3s}
+.plink:hover,.plink:focus-visible{background-size:100% 100%}
+.plink:hover::after,.plink:focus-visible::after{background:var(--ink);color:#fff8ea;rotate:45deg}
+@keyframes nudge{50%{translate:3px -3px}}
+/* Sentences always beneath the 4 words */
+.focus{flex:1;flex-wrap:wrap;justify-content:center;align-content:center;padding:0 0 70px}
+.focus span{left:0;right:0;top:auto;bottom:0;width:auto;height:60px;display:flex;align-items:center;justify-content:center;text-align:center}
+.focus li.sep{cursor:default;pointer-events:none}
+.focus li.sep b::after{display:none}
+@media(max-width:960px){.focus li.sep{display:none}}
+@media(min-width:961px){.focus{flex:0 1 auto;justify-content:flex-start}}
+</style>
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6m0 3c0-2 1.5-3 3-3s2 1 2 3v3"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+</svg>
+<div id="glow" aria-hidden="true"></div>
+
+<nav>
+<div><a class="l" href="#studies">My studies</a></div>
+<a class="nm" href="#home">Meriam Bachtarzi</a>
+<div class="r"><a class="l" href="#projects">My projects</a><a class="btn" href="#contact">Contact ↗</a></div>
+</nav>
+
+<main id="home">
+<div class="deco" aria-hidden="true"><div class="sun"></div><div class="cloud2" style="top:10%;animation-delay:-8s;animation-duration:45s"></div><div class="cloud2" style="top:27%;animation-delay:-30s;animation-duration:60s"></div><div class="cloud2" style="top:48%;animation-delay:-18s;animation-duration:52s"></div><div class="sea"></div></div>
+<section id="hero">
+<div class="r1">
+<div class="portrait" tabindex="0"><div class="flipper">
+<img src="personal_img.jpeg" alt="Portrait of Meriam">
+<img class="second" src="" alt="Meriam">
+</div></div>
+<ul class="focus">
+<li tabindex="0"><b>Cooperation </b><span>Working with people across cultures</span></li>
+<li class="sep" aria-hidden="true"><b>|</b></li>
+<li tabindex="0"><b> Education </b><span>Learning and teaching, hand in hand</span></li>
+<li class="sep" aria-hidden="true"><b>|</b></li>
+<li tabindex="0"><b> Technology </b><span>Digital tools that serve people</span></li>
+<li class="sep" aria-hidden="true"><b>|</b></li>
+<li tabindex="0"><b> Social impact</b><span>Work that leaves something behind</span></li>
+</ul>
+</div>
+<div>
+<div class="passion"><h2>What I’m passionate about</h2></div>
+<div class="frame">
+<p>I am Meriam, a 23-year-old <b>multidisciplinary</b> individual who speaks <b>four languages:</b> Spanish, French, English and, as an Algerian, Arabic. I would describe myself as an <b>open-minded</b>, <b>curious</b> and <b>adaptable</b> person who is passionate about <b>discovering new perspectives, challenging ideas and connecting with people from different backgrounds</b>. Having grown up across cultures and worked in international environments, I have developed a strong interest in <b>diversity</b>, <b>communication and international cooperation</b>. I enjoy <b>stepping outside my comfort zone</b>, <b>embracing new challenges</b> and <b>continuously learning</b>. I am particularly passionate about <b>exploring how technology, strategic thinking and collaboration can come together to address real-world challenges and create a positive impact on people’s lives</b>.</p>
+</div>
+</div>
+</section>
+<div class="cta">
+<a class="sb" href="#studies">My studies</a>
+<a class="sb" href="#projects">My projects</a>
+</div>
+</main>
+
+<section class="sec" id="studies">
+<div class="icons" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" style="top:26%;left:4%;font-size:64px;animation-delay:-0s"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5"/></svg><svg class="ic" viewBox="0 0 24 24" style="top:48%;left:3%;font-size:54px;animation-delay:-1s"><path d="M12 6c-2-2-6-2-9-1v13c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v13"/></svg><svg class="ic" viewBox="0 0 24 24" style="top:82%;left:7%;font-size:60px;animation-delay:-2s"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11c1 1 1 2 1 2h4s0-1 1-2a6 6 0 0 0-3-11z"/></svg><svg class="ic" viewBox="0 0 24 24" style="top:8%;left:47%;font-size:58px;animation-delay:-3s"><path d="M12 3a9 9 0 1 0 .01 0M3 12h18M12 3c-4 5-4 13 0 18 4-5 4-13 0-18"/></svg><svg class="ic" viewBox="0 0 24 24" style="top:84%;left:71%;font-size:70px;animation-delay:-4s"><path d="M5 5h14v10H5zM2 19h20"/></svg><svg class="ic" viewBox="0 0 24 24" style="top:3%;left:93%;font-size:50px;animation-delay:-5s"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><svg class="ic" viewBox="0 0 24 24" style="top:91%;left:34%;font-size:44px;animation-delay:-6s"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5"/></svg><svg class="ic" viewBox="0 0 24 24" style="top:91%;left:52%;font-size:42px;animation-delay:-7s"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11c1 1 1 2 1 2h4s0-1 1-2a6 6 0 0 0-3-11z"/></svg></div>
+<h2 class="t">My studies <svg class="ic"><use href="#i-cap"/></svg></h2>
+<div class="badges">
+<div class="bw" tabindex="0"><div class="inner">
+<div class="face front"><b>International high school diploma</b>Lycée Français International de Valencia<br>2021</div>
+<div class="face back"><p>French High School Diploma</p></div>
+</div></div>
+<div class="bw" tabindex="0"><div class="inner">
+<div class="face front"><b>Degree in Digital Technology and Multimedia</b>Universitat Politècnica de València<br>2026</div>
+<div class="face back"><p>Training in digital content creation, usability, interactive applications, audio and video, as well as content distribution through digital platforms. The degree also covers project management, agile methodologies and emerging technologies, combining technical, creative and organizational skills.</p></div>
+</div></div>
+<div class="bw" tabindex="0"><div class="inner">
+<div class="face front"><b>Digital marketing + AI</b>Fundación Generation Spain<br>2026</div>
+<div class="face back"><ul>
+<li>Apply artificial intelligence tools in marketing</li>
+<li>Optimize content for SEO and SEM</li>
+<li>Manage social media accounts</li>
+<li>Create digital content and write engaging copy</li>
+<li>Work with WordPress and e-commerce platforms</li>
+<li>Analyze marketing campaigns and measure results</li>
+</ul></div>
+</div></div>
+<div class="bw sm" tabindex="0"><div class="inner">
+<div class="face front"><b>Strategic project planning in social organizations</b>Volunteering Platform of the Valencian Community<br>2026</div>
+<div class="face back"><p>A 30-hour course focused on effectively identifying and assessing community needs, and designing impactful activities and tools to address them. The course teaches to put communities’ needs at the centre of initiatives, encouraging innovative approaches to creating initiatives that generate positive social impact and attract funding.</p></div>
+</div></div>
+</div>
+</section>
+
+<section class="sec" id="tools">
+<h2 class="t">Tools <svg class="ic"><use href="#i-tool"/></svg></h2>
+<h3 class="sub">Abilities</h3>
+<div class="cloud"><div class="pill">Cross-cultural communication</div><div class="pill">Intercultural awareness</div><div class="pill">Adaptability</div><div class="pill">Digital literacy</div><div class="pill">Creative thinking</div><div class="pill">Critical thinking</div><div class="pill">Teamwork</div><div class="pill">Problem Solving</div></div>
+<h3 class="sub">Technical skills</h3>
+<div class="cloud"><div class="pill">Microsoft 365</div><div class="pill">Google Workspace</div><div class="pill">Canvas Instructure</div><div class="pill">Moodle</div><div class="pill">Semrush</div><div class="pill">Brevo</div><div class="pill">Jira</div><div class="pill">Canva</div><div class="pill">Claude</div><div class="pill">ChatGPT</div><div class="pill">NotebookLM</div><div class="pill">GitHub Copilot</div></div>
+</section>
+
+<section class="sec" id="projects">
+<h2 class="t">My projects <svg class="ic"><use href="#i-folder"/></svg></h2>
+<div class="proj"><img src="EAGLE.jpg" alt="EAGLE e-learning project">
+<div class="desc" tabindex="0" aria-expanded="false"><h3><a class="plink" href="https://eagle.webs.upv.es/?p=7472" target="_blank" rel="noopener">Enhancing Higher Education E-Learning in East Africa</a></h3><p>“Enhancing higher education e-learning structures and modules in conflict regions of East Africa”</p><p>Erasmus+-funded capacity-building initiative with a total project budget of €399,179, involving Tangaza University (Kenya), the Universitat Politècnica de València (Spain), Afhad University and Comboni College (Sudan). The project aims to strengthen digital education and e-learning capacities in conflict-affected regions of East Africa.</p><div class="more"><p>Designed and delivered a three-week online training programme for 136 university professors and students from Kenya, Sudan, and South Sudan, covering digital literacy, Microsoft 365, Google Workspace, learning management systems, and introductory web development.<br><br><b>Outcomes:</b> 39 hours of live training delivered; video tutorials and recorded sessions produced; 136 participants successfully certified.</p></div></div></div>
+<div class="proj"><img src="water.jpg" alt="Virtual Museum of Water project">
+<button class="desc" aria-expanded="false"><h3>Scenography for the Virtual Museum of Water - International cooperation project</h3><p>Collaboration with the Spanish Agency for International Development Cooperation (AECID) within the framework of the ACERCA Programme, a capacity-building initiative for the cultural sector created in 2005, aimed at strengthening the capabilities of cultural institutions and professionals in partner countries of Spanish Cooperation. This project is a three-way collaboration between AECID, the Universitat Politècnica de València (UPV) and Artissimo, a fine arts school in Algiers, with the shared goal of creating a virtual museum dedicated to the theme of water. The museum will bring together the works of Algerian artists, each developing their own project around this theme, which will ultimately be exhibited together in a collective digital space.</p><div class="more"><p>As Project Assistant and French–Spanish Interpreter, I served as the bridge between the Spanish and Algerian teams by providing simultaneous interpretation throughout the programme, facilitating communication between institutional stakeholders, and supporting participating artists in the continued development of their projects through translated materials and collaborative digital tools.</p></div></button></div>
+<div class="proj"><img src="digital.jpg" alt="Digital education strategy project">
+<div class="desc" tabindex="0" aria-expanded="false"><h3><a class="plink" href="https://prezi.com/view/3bFhnDS0SiiYuGTfQDTP/?referral_token=236Po_lnB3FN" target="_blank" rel="noopener">Digital Education Strategy for Conflict-Affected Contexts: The Case of Sudan and South Sudan</a></h3><p>Inspired by the Erasmus+ EAGLE project, I designed an MVP for an e-learning platform adapted to the realities of universities in South Sudan and Sudan, where armed conflict, economic crisis and limited connectivity present significant barriers to higher education.</p><div class="more"><p>The project began with an analysis of the region’s educational, socioeconomic, and technological context to identify users’ needs and define project requirements. Using project management methodologies and Jira, I planned the platform’s development through user stories, task prioritisation, sprint planning, and an MVP roadmap focused on delivering the highest-value features.<br><br><b>The final outcome</b> was a functional proof of concept demonstrating how open source technology can support access to higher education in low-resource environments, accompanied by a deployment and sustainability strategy for future implementation.</p></div></div></div>
+<div class="proj"><img src="heura.jpg" alt="Heura Foods marketing plan">
+<button class="desc" aria-expanded="false"><h3>Digital Marketing Plan - Heura Foods</h3><p>Collaborating within a team of five to develop a comprehensive digital marketing plan for Heura Foods, combining company analysis, digital channel evaluation and strategic recommendations.</p><div class="more"><p>Conducted an internal and external analysis to assess the company’s positioning, business environment, competitive landscape and market opportunities. Evaluated search engine visibility and paid search opportunities using tools such as Semrush, SEOquake and Ubersuggest. Analyzed the brand’s social media presence, content strategy and audience engagement, as well as its email marketing communication, identifying areas for improvement and designing newsletters with Brevo. Finally, developed a marketing strategy by defining strategic objectives and proposing measurable KPIs to monitor and support their achievement.</p></div></button></div>
+</section>
+
+<footer id="contact">
+<h2>Contact</h2>
+<a class="lk li" href="https://www.linkedin.com/in/meriam-bachtarzi/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-in"/></svg>LinkedIn</a>
+<a class="lk mail" href="mailto:meriembchtrz@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>meriembchtrz@gmail.com</a>
+</footer>
+
+<script>
+var glow=document.getElementById('glow');
+addEventListener('pointermove',function(e){glow.style.opacity=1;glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+
+// Highlight the menu link for the section on screen
+var links=document.querySelectorAll('nav a.l');
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;var id=x.target.id==='tools'?'studies':x.target.id;links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)})})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section').forEach(function(s){io.observe(s)});
+
+// Project cards open on click, but the title link just follows its link
+document.querySelectorAll('.desc').forEach(function(b){
+function toggle(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')}
+b.addEventListener('click',function(e){if(!e.target.closest('a'))toggle()});
+b.addEventListener('keydown',function(e){if(b.tagName==='DIV'&&e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle()}});
+});
+
+// Study circles: tap on phones (and Enter on keyboards) to flip
+document.querySelectorAll('.bw').forEach(function(b){
+function flip(){if(matchMedia('(hover:none)').matches)b.classList.toggle('flip')}
+b.addEventListener('click',flip);
+b.addEventListener('keydown',function(e){if(e.key==='Enter')b.classList.toggle('flip')});
+});
+
+// Projects slide in as you scroll
+var rv=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');rv.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll('.proj').forEach(function(e){e.classList.add('rv');rv.observe(e)});
+
+// Unlock the rest of the page from any button or menu link
+function unlock(){document.body.classList.remove('locked')}
+if(location.hash&&location.hash!=='#home')unlock();
+addEventListener('hashchange',function(){if(location.hash!=='#home')unlock()});
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
+var id=a.getAttribute('href');if(id==='#home')return;
+e.preventDefault();unlock();requestAnimationFrame(function(){document.querySelector(id).scrollIntoView()})})});
+
+// On computers, shrink the first section until it fits the window
+var home=document.getElementById('home'),bar=document.querySelector('nav');
+function fit(){
+home.style.zoom=1;
+if(innerWidth<961)return;
+var room=innerHeight-bar.offsetHeight,z=1;
+for(var i=0;i<8;i++){var h=home.getBoundingClientRect().height;if(h<=room)break;z=Math.max(.6,z*Math.max(.9,room/h));home.style.zoom=z}
+}
+
+function layout(){fit()}
+addEventListener('resize',layout);addEventListener('load',layout);document.fonts.ready.then(layout);layout();
+</script>
+</body>
+</html>
