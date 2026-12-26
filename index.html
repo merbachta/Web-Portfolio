@@ -376,7 +376,7 @@ footer h2{margin-right:auto}
 .portrait:hover .flipper:has(.second:not([src=""])),.portrait:focus .flipper:has(.second:not([src=""])){transform:rotateY(180deg)}
 /* Clickable project titles */
 .plink{background:linear-gradient(100deg,#fff1cf,#f6bfdc,#fac3a8,#c3bbf5) 0 100%/100% 5px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .35s}
-.plink::after{content:"↗";display:inline-block;width:1.3em;height:1.3em;margin-left:.4em;border:1.5px solid var(--ink);border-radius:50%;font:700 .7em/1.2em var(--sans);text-align:center;vertical-align:middle;animation:nudge 1.6s ease-in-out infinite;transition:background .25s,color .25s,rotate .3s}
+.plink::after{content:"\2197\FE0E";display:inline-block;width:1.3em;height:1.3em;margin-left:.4em;border:1.5px solid var(--ink);border-radius:50%;font:700 .7em/1.2em var(--sans);text-align:center;vertical-align:middle;animation:nudge 1.6s ease-in-out infinite;transition:background .25s,color .25s,rotate .3s}
 .plink:hover,.plink:focus-visible{background-size:100% 100%}
 .plink:hover::after,.plink:focus-visible::after{background:var(--ink);color:#fff8ea;rotate:45deg}
 @keyframes nudge{50%{translate:3px -3px}}
@@ -387,6 +387,7 @@ footer h2{margin-right:auto}
 .focus li.sep b::after{display:none}
 @media(max-width:960px){.focus li.sep{display:none}}
 @media(min-width:961px){.focus{flex:0 1 auto;justify-content:flex-start}}
+.btn .ic{margin-left:.15em;vertical-align:-.12em;stroke-width:2}
 </style>
 </head>
 <body class="locked">
@@ -403,6 +404,7 @@ footer h2{margin-right:auto}
 <nav>
 <div><a class="l" href="#studies">My studies</a></div>
 <a class="nm" href="#home">Meriam Bachtarzi</a>
+<a class="btn" href="#contact">Contact <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
 <div class="r"><a class="l" href="#projects">My projects</a><a class="btn" href="#contact">Contact ↗</a></div>
 </nav>
 
