@@ -377,7 +377,7 @@ footer h2{margin-right:auto}
 .portrait:hover .flipper:has(.second:not([src=""])),.portrait:focus .flipper:has(.second:not([src=""])){transform:rotateY(180deg)}
 /* Clickable project titles */
 .plink{background:linear-gradient(100deg,#fff1cf,#f6bfdc,#fac3a8,#c3bbf5) 0 100%/100% 5px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .35s}
-.plink::after{content:"↗";display:inline-block;width:1.3em;height:1.3em;margin-left:.4em;border:1.5px solid var(--ink);border-radius:50%;font:700 .7em/1.2em var(--sans);text-align:center;vertical-align:middle;animation:nudge 1.6s ease-in-out infinite;transition:background .25s,color .25s,rotate .3s}
+.plink::after{content:"->";display:inline-block;width:1.3em;height:1.3em;margin-left:.4em;border:1.5px solid var(--ink);border-radius:50%;font:700 .7em/1.2em var(--sans);text-align:center;vertical-align:middle;animation:nudge 1.6s ease-in-out infinite;transition:background .25s,color .25s,rotate .3s}
 .plink:hover,.plink:focus-visible{background-size:100% 100%}
 .plink:hover::after,.plink:focus-visible::after{background:var(--ink);color:#fff8ea;rotate:45deg}
 @keyframes nudge{50%{translate:3px -3px}}
