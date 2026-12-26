@@ -99,6 +99,7 @@ footer h2{margin:0;font:400 clamp(48px,7vw,84px)/1 var(--serif)}
 }
 @media(max-width:960px){
 html{scroll-padding-top:calc(108px + env(safe-area-inset-top,0px))}
+.contact-arrow{display:none}
 nav{display:flex;flex-direction:column;gap:6px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px}
 nav .nm{order:-1;font-size:19px}
 nav>div{display:contents}
@@ -403,7 +404,7 @@ footer h2{margin-right:auto}
 <nav>
 <div><a class="l" href="#studies">My studies</a></div>
 <a class="nm" href="#home">Meriam Bachtarzi</a>
-<div class="r"><a class="l" href="#projects">My projects</a><a class="btn" href="#contact">Contact ↗</a></div>
+<div class="r"><a class="l" href="#projects">My projects</a><a class="btn" href="#contact">Contact<span class="contact-arrow"> ↗</span></a></div>
 </nav>
 
 <main id="home">
